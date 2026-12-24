@@ -201,6 +201,7 @@
       .buy .btn { flex: 1; }
       .stage { margin-inline: calc(var(--pad) * -1); margin-block-start: calc(clamp(26px, 4vw, 56px) * -1); }
       .stage .ph { border-radius: 0; }
+      .stage figure .ph { width: 100%; height: min(125vw, 52vh); height: min(125vw, 52svh); aspect-ratio: auto; object-fit: cover; object-position: 50% 60%; } /* name and buttons fit under the photo */
       .angles { padding-inline: var(--pad); }
     }
     @media (min-width: 860px) {
@@ -308,25 +309,25 @@
         'nav.bedrooms': 'غرف النوم', 'nav.dining': 'السفرة', 'nav.salons': 'الصالون', 'nav.showroom': 'المعرض', 'order.open': 'طلبك',
         'home.h': 'أوضة النوم والسفرة والصالون، كلهم من بيت واحد', 'home.lead': 'عشر أطقم من الشعراوي آرت في التجمع الأول. اختار الطقم، حدد القطع اللي محتاجها، واسأل عن السعر مرة واحدة.',
         'home.fresh': 'آخر اللي نزل على إنستجرام', 'home.stuff': 'الخشب والقماش',
-        'st1.h': 'زان روماني', 'st1.p': 'أغلب الأطقم زان روماني طبيعي أو زان أحمر روماني. النوع مكتوب عند كل طقم.',
-        'st2.h': 'جوبلان تركي', 'st2.p': 'قماش مستورد في صالون رويال وسفرة رونز، وموجود كمان في صالون فاليو.',
-        'st3.h': 'نحاس', 'st3.p': 'سفرة دهب ورونز بتفاصيل نحاس على الخشب.',
+        'st1.h': 'زان روماني', 'st1.p': 'أغلب الأطقم زان روماني طبيعي أو زان أحمر روماني. النوع مكتوب عند الأطقم اللي المعرض أعلن خشبها.',
+        'st2.h': 'جوبلان تركي', 'st2.p': 'قماش مستورد في صالون Royal وسفرة Ronze، وموجود كمان في صالون Value.',
+        'st3.h': 'نحاس', 'st3.p': 'سفرة دهب وسفرة Ronze بتفاصيل نحاس على الخشب.',
         'bedrooms.h': 'غرف النوم', 'bedrooms.lead': 'أربع غرف كلاسيك، وغرفة مودرن للي فاكر إن الشعراوي آرت كلاسيك وبس.',
-        'dining.h': 'السفرة', 'dining.lead': 'تلات سفر، كل واحدة بتمن كراسي وبوفيه ونيش. اتنين بالنحاس، وواحدة فاتحة بألوان هادية.',
-        'salons.h': 'الصالون', 'salons.lead': 'رويال مدهب وقماشه جوبلان منقوش، وفاليو قماشه فاتح على خشب غامق.',
+        'dining.h': 'السفرة', 'dining.lead': 'تلات أطقم سفرة، كل طقم بتمن كراسي وبوفيه ونيش. اتنين بالنحاس، وواحد فاتح بألوان هادية.',
+        'salons.h': 'الصالون', 'salons.lead': 'صالون Royal مدهب وقماشه جوبلان منقوش، وصالون Value قماشه فاتح على خشب غامق.',
         'ask.h': 'في بالك حاجة تانية؟', 'ask.p': 'ابعت صورة الموديل أو مقاس الأوضة، والمعرض يرد عليك.', 'ask.b': 'اسأل على واتساب',
         'wa.q': 'السلام عليكم، شفت موقع الشعراوي آرت وعندي سؤال: ',
         'p.wood': 'الخشب', 'p.fabric': 'القماش', 'p.detail': 'التفاصيل', 'p.parts': 'مكونة من', 'p.parts.hint': 'شيل العلامة من أي قطعة مش محتاجها.',
-        'p.unlisted': 'المعرض لسه ما نشرش قايمة القطع والمقاسات للطقم ده. اطلبه وهيبعتولك التفاصيل مع السعر.',
+        'p.unlisted': 'اطلب الطقم، والمعرض يبعتلك القطع والمقاسات مع السعر.',
         'p.add': 'ضيفه لطلبك', 'p.added': 'افتح طلبك', 'p.update': 'حدّث طلبك', 'p.none': 'اختار قطعة واحدة على الأقل.',
-        'p.price': 'السعر مش منشور. بتبعت الطلب على واتساب، والمعرض يرد بسعر القطع اللي اخترتها.', 'p.video': 'شوف الفيديو', 'p.angle': 'صورة', 'p.see': 'شوف صورة',
+        'p.price': 'ابعت طلبك على واتساب، والمعرض يرد عليك بسعر القطع اللي اخترتها.', 'p.video': 'شوف الفيديو', 'p.angle': 'صورة', 'p.see': 'شوف صورة',
         'full': 'الطقم كامل', 'some': 'قطع مختارة',
-        'next.piece': 'اللي بعده', 'next.room': 'كمّل على',
+        'next.piece': 'اللي بعدها', 'next.salon': 'اللي بعده', 'next.room': 'كمّل على',
         'show.h': 'المعرض في التجمع الأول', 'show.addr': 'فيلا 227، التجمع الأول، القاهرة الجديدة', 'show.p': 'تعالى شوف الخشب والقماش على الطبيعة. اتصل قبل ما تيجي عشان تتأكد إن الطقم اللي عاجبك معروض.',
         'show.map': 'الطريق على الخريطة', 'show.said': '4.2 من 5 على جوجل، من 33 تقييم', 'show.by': 'تقييم على جوجل', 'show.alt': 'سفرة دهب، ترابيزة وكراسي وبوفيه ونيش',
         'o.h': 'طلبك', 'o.close': 'إغلاق', 'o.empty': 'لسه ما اخترتش حاجة. افتح أي طقم وضيفه هنا.', 'o.start': 'ابدأ بغرف النوم', 'o.remove': 'شيله',
         'o.name': 'اسمك', 'o.area': 'المنطقة', 'o.note': 'ملاحظات (مقاس الأوضة، لون، ميعاد)', 'o.err': 'اكتب اسمك عشان المعرض يعرف يرد عليك.', 'o.send': 'ابعت الطلب على واتساب', 'o.after': 'هيفتح واتساب والرسالة مكتوبة. المعرض يرد بالسعر والمتاح.',
-        'm.hi': 'السلام عليكم، ممكن أعرف سعر:', 'm.name': 'الاسم', 'm.area': 'المنطقة', 'm.note': 'ملاحظات', 'm.ask': 'السعر والمتاح ومدة التسليم كام؟'
+        'm.hi': 'السلام عليكم، ممكن أعرف سعر:', 'm.name': 'الاسم', 'm.area': 'المنطقة', 'm.note': 'ملاحظات', 'm.ask': 'السعر كام، ومتاح دلوقتي، والتسليم بياخد قد إيه؟'
       },
       en: {
         'meta.title': 'Elshaarawy Art Furniture | Bedrooms, dining and salons, New Cairo',
@@ -336,7 +337,7 @@
         'nav.bedrooms': 'Bedrooms', 'nav.dining': 'Dining', 'nav.salons': 'Salons', 'nav.showroom': 'Showroom', 'order.open': 'Order',
         'home.h': 'The bedroom, the dining room and the salon, all from one house', 'home.lead': 'Ten sets from Elshaarawy Art in First Settlement, New Cairo. Pick a set, keep the pieces you need, and ask for the price once.',
         'home.fresh': 'Latest on Instagram', 'home.stuff': 'Wood and fabric',
-        'st1.h': 'Romanian beech', 'st1.p': 'Most sets are natural or red Romanian beech. Each set says which.',
+        'st1.h': 'Romanian beech', 'st1.p': 'Most sets are natural or red Romanian beech. The wood is shown wherever the showroom has stated it.',
         'st2.h': 'Turkish gobelin', 'st2.p': 'Imported for the Royal salon and the Ronze dining set, and used on the Value salon too.',
         'st3.h': 'Brass', 'st3.p': 'The Dahab and Ronze dining sets carry brass detail on the wood.',
         'bedrooms.h': 'Bedrooms', 'bedrooms.lead': 'Four classic rooms, and a modern one for anyone who thinks Elshaarawy only does classic.',
@@ -345,11 +346,11 @@
         'ask.h': 'Have something else in mind?', 'ask.p': 'Send a photo of the model or your room size and the showroom will answer.', 'ask.b': 'Ask on WhatsApp',
         'wa.q': 'Hello, I saw the Elshaarawy Art site and have a question: ',
         'p.wood': 'Wood', 'p.fabric': 'Fabric', 'p.detail': 'Detail', 'p.parts': 'In this set', 'p.parts.hint': 'Untick anything you do not need.',
-        'p.unlisted': 'The showroom has not published the piece list or sizes for this set. Ask for it and they will send the details with the price.',
+        'p.unlisted': 'Ask for this set and the showroom will send the pieces, sizes and price.',
         'p.add': 'Add to your order', 'p.added': 'Open your order', 'p.update': 'Update your order', 'p.none': 'Choose at least one piece.',
-        'p.price': 'The price is not published. You send the order on WhatsApp and the showroom replies with a price for the pieces you chose.', 'p.video': 'Watch the video', 'p.angle': 'Photo', 'p.see': 'See photo of',
+        'p.price': 'Send your order on WhatsApp and the showroom replies with a price for the pieces you chose.', 'p.video': 'Watch the video', 'p.angle': 'Photo', 'p.see': 'See photo of',
         'full': 'Full set', 'some': 'Chosen pieces',
-        'next.piece': 'Next', 'next.room': 'Continue to',
+        'next.piece': 'Next', 'next.salon': 'Next', 'next.room': 'Continue to',
         'show.h': 'The showroom in First Settlement', 'show.addr': 'Villa 227, First Settlement, New Cairo', 'show.p': 'See the wood and fabric for yourself. Call before you come to check that the set you like is on display.',
         'show.map': 'Get directions', 'show.said': '4.2 out of 5 on Google, from 33 reviews', 'show.by': 'Google review', 'show.alt': 'The Dahab dining set: table, chairs, buffet and cabinets',
         'o.h': 'Your order', 'o.close': 'Close', 'o.empty': 'Nothing chosen yet. Open any set and add it here.', 'o.start': 'Start with bedrooms', 'o.remove': 'Remove',
@@ -363,7 +364,7 @@
         bed: ['سرير', 'Bed'], ns: ['2 كومود', '2 nightstands'], dr: ['تسريحة', 'Dresser'], drf: ['تسريحة بالبرواز', 'Dresser with framed mirror'], ch: ['كرسي تسريحة', 'Dresser chair'], pf: ['بف', 'Pouf'],
         wd: ['دولاب', 'Wardrobe'], cf: ['شيفونيرة', 'Chiffonier'], hg: ['شماعة', 'Coat stand'],
         tb: ['ترابيزة', 'Table'], tg: ['ترابيزة زجاج', 'Glass-top table'], c8: ['8 كراسي', '8 chairs'], bf: ['بوفيه', 'Buffet'], bm: ['بوفيه بالرخام', 'Buffet with marble top'], n1: ['نيش', 'Glass cabinet'], n2: ['2 نيش', '2 glass cabinets'],
-        s3: ['كنبة 3 مقاعد', '3-seat sofa'], s2: ['كنبة 2 مقعد', '2-seat sofa'], a2: ['2 كرسي', '2 armchairs'], ct: ['ترابيزة وسط', 'Centre table'], st: ['2 ترابيزة سايد (هدية)', '2 side tables (gift)']
+        s3: ['كنبة 3 مقاعد', '3-seat sofa'], s2: ['كنبة مقعدين', '2-seat sofa'], a2: ['2 كرسي', '2 armchairs'], ct: ['ترابيزة وسط', 'Centre table'], st: ['2 ترابيزة سايد (هدية)', '2 side tables (gift)']
       };
       const NAT = ['زان روماني طبيعي', 'Natural Romanian beech'], RED = ['زان أحمر روماني', 'Red Romanian beech'];
       // n: name, w: wall colour taken from the photo, shots: photos after the cover, parts: [part, photo]
@@ -422,7 +423,7 @@
         const n = nextOf(r); if (!n) return '';
         const id = PIECES[n] ? n : n === 'showroom' ? null : inRoom(n)[0];
         const img = id ? pic(id, cover(id), { key: 1, cls: melt(id), lazy: 1, alt: '' }) : `<img class="ph melt" src="assets/img/dahab-wide.jpg" width="638" height="850" alt="" data-vt="showroom" loading="lazy">`;
-        const h = PIECES[n] ? `${t('next.piece')}: ${title(n)}` : `${t('next.room')} ${t('nav.' + n)}`;
+        const h = PIECES[n] ? `${t(PIECES[n].room === 'salons' ? 'next.salon' : 'next.piece')}: ${title(n)}` : `${t('next.room')} ${t('nav.' + n)}`;
         return `<a class="next" href="${href(n)}" data-go="${n}" data-wall="${id ? PIECES[id].w : WALL}"><h2>${h}</h2><div class="peek">${img}</div></a>`;
       };
       const card = (id, o = {}) => `<li data-wall="${PIECES[id].w}"><a class="go" href="${href(id)}" data-go="${id}">${pic(id, cover(id), { key: 1, lazy: o.lazy })}<span class="name">${title(id)}</span><span class="meta">${o.short ? (PIECES[id].wood ? PIECES[id].wood[L()] : '') : sum(id)}</span></a></li>`;
@@ -430,7 +431,7 @@
         home: () => `<section class="open" data-wall="${WALL}"><div><h1 tabindex="-1">${t('home.h')}</h1><p class="lead">${t('home.lead')}</p></div>
           <ul class="doors">${ROOMS.map((r) => { const id = inRoom(r)[0]; return `<li><a class="go" href="${href(r)}" data-go="${r}">${pic(id, cover(id), { key: 1, alt: '' })}<span class="name">${t('nav.' + r)}</span></a></li>`; }).join('')}</ul></section>
           <section class="block"><h2>${t('home.fresh')}</h2><ul class="fresh">${LATEST.map((i) => card(i, { short: 1, lazy: 1 })).join('')}</ul></section>
-          <section class="block" data-wall="#dcd1c2"><h2>${t('home.stuff')}</h2><div class="stuff">${[['zahra', 'carving'], ['royal', 'chair'], ['dahab', 'buffet']].map((x, i) => `<div>${pic(x[0], x[1], { lazy: 1 })}<h3>${t('st' + (i + 1) + '.h')}</h3><p>${t('st' + (i + 1) + '.p')}</p></div>`).join('')}</div></section>`,
+          <section class="block" data-wall="#dcd1c2"><h2>${t('home.stuff')}</h2><div class="stuff">${[['crest', 'dresser'], ['royal', 'chair'], ['dahab', 'buffet']].map((x, i) => `<div>${pic(x[0], x[1], { lazy: 1 })}<h3>${t('st' + (i + 1) + '.h')}</h3><p>${t('st' + (i + 1) + '.p')}</p></div>`).join('')}</div></section>`,
         room: (r) => `<h1 tabindex="-1">${t(r + '.h')}</h1><p class="lead">${t(r + '.lead')}</p><ul class="set">${inRoom(r).map((i, n) => card(i, { lazy: n > 1 })).join('')}${r === 'dining' ? '' : `<li class="ask"><h2>${t('ask.h')}</h2><p>${t('ask.p')}</p>${ask('btn quiet')}</li>`}</ul>`,
         showroom: () => `<section class="visit" data-wall="${WALL}"><img class="ph melt" src="assets/img/dahab-wide.jpg" width="638" height="850" alt="${t('show.alt')}" data-vt="showroom"><div><h1 tabindex="-1">${t('show.h')}</h1><address>${t('show.addr')}<br><a class="tel" href="tel:+201094221166"><bdi dir="ltr">0109 422 1166</bdi></a></address><p class="lead">${t('show.p')}</p><div class="buy" style="position:static;border:0">
           <a class="btn" href="${MAP}" target="_blank" rel="noopener">${t('show.map')}</a>${ask('btn quiet')}</div></div></section>
@@ -456,6 +457,7 @@
       let cur = fromUrl();
 
       const wall = (c) => root.style.setProperty('--wall', c);
+      const none = (id) => PIECES[id].parts.length && !picked[id].some((i) => PIECES[id].parts[i][0] !== 'st'); // the gift tables alone are not an order
       const addLabel = () => {
         const b = app.querySelector('[data-add]'); if (!b) return;
         const id = b.dataset.add, o = order[id];
@@ -500,7 +502,7 @@
           scrollTo(0, o.back ? places.get(r) || 0 : 0);
           tint();
         };
-        if (!o.back && !same) { try { const u = new URL(location.href); u.searchParams.set('p', r); u.hash = ''; history.pushState(null, '', u); } catch (e) {} }
+        if (!o.back && !same) { try { const u = new URL(location.href); u.searchParams.set('p', r); u.hash = ''; history[onSheet() ? 'replaceState' : 'pushState'](null, '', u); } catch (e) {} }
         const done = () => { const h = app.querySelector('h1'); if (h && !same) h.focus({ preventScroll: true }); };
         if (same || !document.startViewTransition || document.hidden) { swap(); done(); return; }
         const old = still.matches ? [] : nameAll(o.img); // reduced motion keeps the crossfade, drops the travel
@@ -520,7 +522,10 @@
       };
       const done2 = (vt, fn) => vt.updateCallbackDone.then(fn, fn);
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      addEventListener('popstate', () => { const r = fromUrl(); if (r !== cur) go(r, { back: 1 }); });
+      /* the order sheet has its own history entry, so Back closes it and stays on the page */
+      const onSheet = () => !!(history.state && history.state.sheet);
+      let dropping = false;
+      addEventListener('popstate', () => { if (dropping) { dropping = false; if (dlg.open && !onSheet()) history.pushState({ sheet: 1 }, ''); return; } if (dlg.open) dlg.close(); const r = fromUrl(); if (r !== cur) go(r, { back: 1 }); });
 
       const show = (shot) => {
         const fig = app.querySelector('.stage figure'), first = fig.firstElementChild, isCover = shot === cover(cur);
@@ -549,15 +554,17 @@
           <a class="btn" data-send target="_blank" rel="noopener" href="#">${t('o.send')}</a><p class="small">${t('o.after')}</p>` : `<p class="lead">${t('o.empty')}</p><a class="btn" href="${href('bedrooms')}" data-go="bedrooms">${t('o.start')}</a>`);
         link();
       };
-      const openOrder = () => { sheetHtml(); if (!dlg.open) dlg.showModal(); document.body.style.overflow = 'hidden'; };
-      dlg.addEventListener('close', () => { document.body.style.overflow = ''; });
-      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      const openOrder = () => { sheetHtml(); if (!dlg.open) { dlg.showModal(); try { if (!dropping && !onSheet()) history.pushState({ sheet: 1 }, ''); } catch (e) {} } document.body.style.overflow = 'hidden'; };
+      const tidy = () => { if (dlg.open) return; document.body.style.overflow = ''; if (onSheet() && !dropping) { dropping = true; history.back(); } };
+      const closeOrder = () => { dlg.close(); tidy(); };
+      dlg.addEventListener('close', tidy); // Esc
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) closeOrder(); });
       sheet.addEventListener('input', (e) => { if (e.target.name in who) { who[e.target.name] = e.target.value.trim(); link(); if (who.name) sheet.querySelector('[data-err]').hidden = true; } });
 
       document.addEventListener('change', (e) => {
         const c = e.target.closest('[data-part]'); if (!c) return;
         picked[cur] = [...app.querySelectorAll('[data-part]:checked')].map((x) => +x.dataset.part);
-        app.querySelector('[data-none]').hidden = picked[cur].length > 0; addLabel();
+        app.querySelector('[data-none]').hidden = !none(cur); addLabel();
       });
       document.addEventListener('click', (e) => {
         const q = (s) => e.target.closest(s);
@@ -569,10 +576,10 @@
         } else if ((el = q('[data-shot]'))) show(el.dataset.shot);
         else if ((el = q('[data-add]'))) {
           const id = el.dataset.add;
-          if (PIECES[id].parts.length && !picked[id].length) { app.querySelector('[data-none]').hidden = false; return; }
+          if (none(id)) { app.querySelector('[data-none]').hidden = false; return; }
           order[id] = [...picked[id]]; save(); addLabel(); openOrder();
         } else if (q('[data-order-open]')) openOrder();
-        else if (q('[data-order-close]')) dlg.close();
+        else if (q('[data-order-close]')) closeOrder();
         else if ((el = q('[data-remove]'))) { delete order[el.dataset.remove]; save(); addLabel(); sheetHtml(); sheet.querySelector('button').focus(); }
         else if (q('[data-send]') && !who.name) { e.preventDefault(); sheet.querySelector('[data-err]').hidden = false; sheet.querySelector('[name=name]').focus(); }
       });
