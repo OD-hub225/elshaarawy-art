@@ -487,7 +487,9 @@
         const done = () => { const h = app.querySelector('h1'); if (h && !same) h.focus({ preventScroll: true }); };
         if (same || !document.startViewTransition || still.matches || document.hidden) { swap(); done(); return; }
         const old = nameAll(o.img);
+        let ran = false;
         const vt = document.startViewTransition(async () => {
+          ran = true;
           old.forEach((im) => { im.style.viewTransitionName = ''; });
           root.style.transition = 'none';
           swap();
@@ -496,6 +498,7 @@
           vt.finished.finally(() => { now.forEach((im) => { im.style.viewTransitionName = ''; }); root.style.transition = ''; });
         });
         vt.ready.catch(() => {});
+        setTimeout(() => { if (!ran) vt.skipTransition(); }, 350); // a busy phone gets the page at once, without the animation
         done2(vt, done);
       };
       const done2 = (vt, fn) => vt.updateCallbackDone.then(fn, fn);
