@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<!--
+  © 2026 CLICK Digital Agency. All rights reserved.
+  Concept website: design, code and the text written by CLICK may not be copied, modified or reused
+  without written permission from CLICK. Business names, logos, photos and prices belong to their owners.
+-->
+<html lang="ar" dir="rtl" data-default-lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="copyright" content="© 2026 CLICK Digital Agency. All rights reserved.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.title">الشعراوي آرت للأثاث | غرف نوم وسفرة وصالون، التجمع الأول</title>
+  <meta name="description" content="غرف نوم وسفرة وصالونات من الزان الروماني. اختار الطقم، حدد القطع اللي محتاجها، واسأل عن السعر مرة واحدة." data-i18n-attr="content:meta.description">
+  <!-- Concept preview: kept out of Google until the client approves. At launch: "index, follow" and remove the concept notice. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3a130d">
+  <link rel="canonical" href="https://od-hub225.github.io/elshaarawy-art/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="الشعراوي آرت للأثاث | غرف نوم وسفرة وصالون، التجمع الأول" data-i18n-attr="content:meta.title">
+  <meta property="og:description" content="غرف نوم وسفرة وصالونات من الزان الروماني. اختار الطقم، حدد القطع اللي محتاجها، واسأل عن السعر مرة واحدة." data-i18n-attr="content:meta.description">
+  <meta property="og:image" content="https://od-hub225.github.io/elshaarawy-art/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600&family=Figtree:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Marcellus&display=swap">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FurnitureStore",
+    "name": "Elshaarawy Art Furniture",
+    "alternateName": "الشعراوي آرت للأثاث",
+    "url": "https://od-hub225.github.io/elshaarawy-art/",
+    "image": "https://od-hub225.github.io/elshaarawy-art/assets/img/og.jpg",
+    "telephone": "+201094221166",
+    "address": { "@type": "PostalAddress", "streetAddress": "Villa 227, First Settlement", "addressLocality": "New Cairo", "addressCountry": "EG" },
+    "sameAs": ["https://www.instagram.com/elshaarawyart_furniture/"]
+  }
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ---------- BASE (keep) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }   /* without this, display rules beat the hidden attribute (the concept notice's dismiss silently failed) */
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+    body { margin: 0; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img, svg, video { display: block; max-width: 100%; height: auto; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    [tabindex="-1"]:focus { outline: none; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Arabic needs room: taller lines, no tracking, no fake italics, no uppercase tricks. */
+    :lang(ar) { letter-spacing: 0 !important; font-style: normal; }
+    :lang(ar) body { line-height: 1.75; }
+    :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.3; }
+
+    /* Use logical properties everywhere (margin-inline-start, padding-inline, inset-inline-end, text-align: start)
+       so the layout mirrors itself in RTL. Flip arrows that point "forward": */
+    [dir="rtl"] .icon-forward { transform: scaleX(-1); }
+
+    /* Safe reveal: content is visible unless JS is running AND the user allows motion.
+       Never put .reveal on anything in the first screen (hero headline, hero CTA, header). */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
+      .reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    }
+
+    /* Concept notice (keep, restyle to match the site; it must stay readable and must not cover the phone bar) */
+    .concept-note { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline-start: 16px; display: flex; align-items: center; gap: 10px;
+      max-width: calc(100vw - 110px); padding: 8px 10px 8px 14px; border-radius: 999px; font: 500 12px/1.4 system-ui, sans-serif;
+      background: rgba(20,20,20,.86); color: #fff; backdrop-filter: blur(6px); }
+    .concept-note a { color: inherit; text-underline-offset: 2px; }
+    .concept-note button { border: 0; background: transparent; color: inherit; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+
+    @property --wall { syntax: '<color>'; inherits: true; initial-value: #ded4c4; }
+    :root { --ink: #2a120c; --soft: #50311f; --wood: #3a130d; --cream: #f8efe1; --line: rgba(42,18,12,.24);
+      --display: 'Marcellus', serif; --text: 'Figtree', sans-serif; --pad: clamp(18px, 4vw, 64px); --ease: cubic-bezier(.3,.7,.1,1); }
+    :lang(ar) { --display: 'El Messiri', serif; --text: 'IBM Plex Sans Arabic', sans-serif; }
+    html { background: var(--wall); }
+    @media (prefers-reduced-motion: no-preference) { html { transition: --wall .9s ease; } }
+    body { font: 400 17px/1.6 var(--text); color: var(--ink); background: var(--wall); min-height: 100vh; }
+    h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    h1, h2, h3, .name { font-family: var(--display); font-weight: 400; line-height: 1.12; text-wrap: balance; }
+    :lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) .name { font-weight: 600; line-height: 1.4; }
+    [lang="en"] { font-family: var(--text); }
+    .name [lang="en"], h1 [lang="en"], h2 [lang="en"], h3 [lang="en"] { font-family: 'Marcellus', serif; font-weight: 400; }
+    h1 { font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.5rem); }
+    h2 { font-size: clamp(1.7rem, 1.2rem + 1.7vw, 2.7rem); }
+    .lead { max-width: 46ch; color: var(--soft); font-size: 1.08rem; margin-block-start: 14px; }
+    a { text-underline-offset: 5px; text-decoration-thickness: 1px; }
+    button { cursor: pointer; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 26px; border: 1px solid var(--wood);
+      border-radius: 3px; background: var(--wood); color: var(--cream); text-decoration: none; font-weight: 600; text-align: center; transition: background-color .2s; }
+    .btn:hover { background: #571f15; }
+    .btn.quiet { background: transparent; color: var(--ink); }
+    .btn.quiet:hover { background: rgba(42,18,12,.08); }
+
+    .concept-note { position: static; max-width: none; border-radius: 0; justify-content: center; padding: 3px 14px; background: var(--wood); color: var(--cream); backdrop-filter: none; font-family: var(--text); }
+    .concept-note a { padding-block: 5px; }
+
+    /* The header never leaves: it is the one thing every room shares */
+    .site-header { position: sticky; inset-block-start: 0; z-index: 30; background: var(--wall); border-block-end: 1px solid var(--line); view-transition-name: header;
+      display: grid; grid-template-columns: 1fr auto auto; align-items: center; column-gap: 6px; padding-inline: var(--pad); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 58px; text-decoration: none; font-family: var(--display); font-size: 1.12rem; line-height: 1.2; }
+    :lang(ar) .brand { font-weight: 600; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; }
+    .tool { min-height: 44px; padding: 6px 10px; border: 0; background: none; font-weight: 600; font-size: .95rem; }
+    .tool:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .rooms { grid-column: 1 / -1; grid-row: 2; display: flex; justify-content: space-between; }
+    .rooms a { position: relative; min-height: 44px; display: inline-flex; align-items: center; padding-inline: 4px; text-decoration: none; font-size: .98rem; white-space: nowrap; }
+    .rooms a[aria-current]::after { content: ''; position: absolute; inset-inline: 0; inset-block-end: 0; height: 3px; background: var(--wood); view-transition-name: here; }
+    .rooms a:hover { text-decoration: underline; }
+    @media (min-width: 860px) {
+      .site-header { grid-template-columns: 1fr auto auto auto; column-gap: 14px; }
+      .brand { min-height: 72px; font-size: 1.28rem; }
+      .rooms { grid-column: auto; grid-row: 1; order: 0; gap: 30px; grid-column-start: 2; margin-inline-end: 20px; }
+      .rooms a { min-height: 72px; }
+    }
+
+    main { padding-inline: var(--pad); padding-block-start: clamp(26px, 4vw, 56px); outline: none; }
+    .ph { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
+    /* the photo's own wall dissolves into the page wall */
+    .melt { -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 12%, #000 30%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 12%, #000 30%); }
+    a.go { text-decoration: none; display: block; }
+    a.go .name { display: block; font-size: 1.32rem; margin-block-start: 12px; }
+    a.go:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+    .meta { color: var(--soft); font-size: .97rem; line-height: 1.55; display: block; margin-block-start: 2px; }
+    .block { margin-block-start: clamp(64px, 9vw, 128px); }
+
+    /* home */
+    .open { display: grid; gap: 28px; }
+    .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .doors .ph { aspect-ratio: 1 / 2.35; }
+    .doors .name { font-size: 1.1rem; }
+    .doors li:nth-child(2) { margin-block-start: 22px; }
+    .doors li:nth-child(3) { margin-block-start: 44px; }
+    .fresh { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 12px; margin-block-start: 26px; }
+    .stuff { display: grid; gap: 44px; margin-block-start: 28px; }
+    .stuff .ph { aspect-ratio: 4 / 3; }
+    .stuff h3 { font-size: 1.4rem; margin-block-start: 14px; }
+    .stuff p { color: var(--soft); max-width: 44ch; }
+    @media (min-width: 860px) {
+      .open { grid-template-columns: 5fr 7fr; gap: 5vw; align-items: center; }
+      .doors { gap: 16px; } .doors .ph { aspect-ratio: 1 / 2.05; }
+      .doors .name { font-size: 1.45rem; }
+      .doors li:nth-child(2) { margin-block-start: 34px; } .doors li:nth-child(3) { margin-block-start: 68px; }
+      .fresh { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+      .stuff { grid-template-columns: 5fr 4fr 3fr; gap: 24px; align-items: end; }
+      .stuff .ph { aspect-ratio: auto; height: 420px; }
+    }
+
+    /* a room */
+    .set { display: grid; gap: 46px; margin-block-start: 30px; }
+    .ask { border-block-start: 1px solid var(--line); padding-block-start: 20px; align-self: end; }
+    .ask h2 { font-size: 1.5rem; } .ask p { margin-block: 8px 18px; color: var(--soft); max-width: 38ch; }
+    @media (min-width: 860px) {
+      .set { grid-template-columns: repeat(3, 1fr); gap: 52px 24px; }
+      .set li:first-child { grid-column: span 2; grid-row: span 2; }
+      .set li:first-child .ph { aspect-ratio: 5 / 6.05; }
+      .set li:first-child .name { font-size: 2rem; }
+    }
+
+    /* a piece */
+    .piece { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .stage { position: relative; }
+    .stage figure { position: relative; }
+    .stage .ph + .ph { position: absolute; inset: 0; }
+    .stage .in { animation: come .45s ease; }
+    @keyframes come { from { opacity: 0; } }
+    .angles { display: flex; gap: 8px; margin-block-start: 10px; overflow-x: auto; scrollbar-width: none; padding: 3px; }
+    .angles button { flex: 0 0 60px; padding: 0; border: 0; background: none; opacity: .72; border-radius: 2px; }
+    .angles button[data-on] { opacity: 1; box-shadow: 0 0 0 2px var(--wood); }
+    .angles .ph { aspect-ratio: 3 / 4; }
+    .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; margin-block-start: 20px; }
+    .facts dt { color: var(--soft); }
+    .facts dd { font-weight: 500; }
+    .parts { margin-block-start: 28px; border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+    .parts legend { font-family: var(--display); font-size: 1.4rem; padding: 0; margin-block-end: 6px; }
+    :lang(ar) .parts legend { font-weight: 600; }
+    .part { display: flex; align-items: center; border-block-end: 1px solid var(--line); min-height: 54px; }
+    .part label { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 54px; cursor: pointer; }
+    .part input { width: 22px; height: 22px; margin: 0; accent-color: var(--wood); flex: none; }
+    .part button { padding: 0; border: 0; background: none; width: 44px; height: 50px; display: grid; justify-items: end; }
+    .part button .ph { width: 37px; height: 50px; }
+    .buy { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 24px; }
+    .small { font-size: .95rem; color: var(--soft); margin-block-start: 14px; max-width: 48ch; }
+    @media (max-width: 859px) {
+      .buy { position: sticky; inset-block-end: 0; background: var(--wall); padding-block: 10px max(10px, env(safe-area-inset-bottom)); margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); border-block-start: 1px solid var(--line); z-index: 5; }
+      .buy .btn { flex: 1; }
+      .stage { margin-inline: calc(var(--pad) * -1); margin-block-start: calc(clamp(26px, 4vw, 56px) * -1); }
+      .stage .ph { border-radius: 0; }
+      .angles { padding-inline: var(--pad); }
+    }
+    @media (min-width: 860px) {
+      .piece { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 5vw; align-items: start; }
+      .stage { position: sticky; inset-block-start: 96px; }
+      .stage figure { max-width: calc((100vh - 200px) * .75); min-width: 380px; margin-inline: auto; }
+      .stage .angles { justify-content: center; }
+    }
+
+    /* showroom */
+    .visit { display: grid; gap: 30px; }
+    @media (max-width: 859px) { .visit .ph { aspect-ratio: 1; object-position: 50% 30%; } }
+    .visit address { font-style: normal; font-size: 1.15rem; margin-block-start: 18px; }
+    .visit .tel { font-size: 1.5rem; display: inline-flex; min-height: 48px; align-items: center; }
+    .said { display: grid; gap: 28px; margin-block-start: 26px; }
+    .said blockquote { font-size: 1.2rem; line-height: 1.5; text-align: start; }
+    .said footer { color: var(--soft); font-size: .97rem; margin-block-start: 8px; }
+    @media (min-width: 860px) { .visit { grid-template-columns: 6fr 5fr; gap: 5vw; align-items: center; } .said { grid-template-columns: 1fr 1fr; gap: 5vw; } .visit .ph { max-height: 76vh; } }
+
+    /* every view ends with the beginning of the next one */
+    .next { display: block; margin-block-start: clamp(72px, 10vw, 140px); text-decoration: none; }
+    .next h2 { font-size: clamp(2rem, 1.3rem + 3vw, 3.7rem); }
+    .next .peek { height: min(58vh, 460px); overflow: hidden; margin-block-start: 10px; margin-inline: calc(var(--pad) * -1); }
+    .next .ph { aspect-ratio: auto; height: 100%; border-radius: 0; object-position: 50% 45%; }
+    .next:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 10px; }
+    @media (min-width: 860px) {
+      .next { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 5vw; }
+      .next .peek { height: 600px; margin: 0; } .next .ph { width: 100%; height: 100%; }
+    }
+    .site-foot { padding: 26px var(--pad) 30px; border-block-start: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 26px; justify-content: space-between; color: var(--soft); font-size: .95rem; }
+    .site-foot a { display: inline-flex; min-height: 44px; align-items: center; }
+    .site-foot small { font-size: .9rem; align-self: center; }
+
+    /* your order */
+    dialog { border: 0; padding: 0; color: var(--ink); background: var(--cream); width: min(480px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; position: fixed; inset-block: 0; inset-inline: auto 0; overscroll-behavior: contain; }
+    dialog::backdrop { background: rgba(42,18,12,.45); }
+    @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: slide .38s var(--ease); } dialog[open]::backdrop { animation: come .3s; } }
+    @keyframes slide { from { transform: translateX(var(--from, 100%)); } }
+    [dir="rtl"] dialog { --from: -100%; }
+    .sheet { padding: 14px 22px 30px; }
+    .sheet header { display: flex; justify-content: space-between; align-items: center; }
+    .sheet h2 { font-size: 1.7rem; }
+    .row { display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding-block: 16px; border-block-end: 1px solid var(--line); }
+    .row .name { font-size: 1.2rem; }
+    .row button { border: 0; background: none; padding: 0 4px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; margin-inline-start: -4px; }
+    .field { display: block; margin-block-start: 18px; font-weight: 600; }
+    .field input, .field textarea { display: block; width: 100%; margin-block-start: 6px; padding: 12px; min-height: 50px; border: 1px solid #8a6f5c; border-radius: 3px; background: #fffaf1; font-weight: 400; }
+    .err { color: #8c1d12; font-weight: 500; margin-block-start: 6px; }
+    .sheet .btn { width: 100%; margin-block-start: 22px; }
+
+    /* the walk between views */
+    ::view-transition { pointer-events: none; }
+    ::view-transition-group(*) { animation-duration: .62s; animation-timing-function: var(--ease); }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .42s; }
+    ::view-transition-image-pair(*) { overflow: hidden; }
+    ::view-transition-old(*), ::view-transition-new(*) { height: 100%; width: 100%; object-fit: cover; }
+    ::view-transition-old(root), ::view-transition-new(root) { height: auto; object-fit: fill; }
+    ::view-transition-group(header) { z-index: 9; }
+    ::view-transition-group(here) { z-index: 10; }
+    @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+    a.visually-hidden:focus { position: fixed !important; width: auto; height: auto; clip: auto; inset-block-start: 8px; inset-inline-start: 8px; z-index: 99; padding: 12px 18px; background: var(--wood); color: var(--cream); }
+  </style>
+</head>
+<body>
+  <a class="visually-hidden" href="#main" data-i18n="a11y.skip">تخطي إلى المحتوى</a>
+  <div class="concept-note" data-concept-banner role="note">
+    <span data-i18n="concept.note">نموذج تجريبي للمراجعة · ليس الموقع الرسمي</span>
+    <a href="https://od-hub225.github.io/click/" target="_blank" rel="noopener" data-i18n="concept.by">تصميم CLICK</a>
+    <button type="button" data-concept-dismiss data-i18n-attr="aria-label:concept.dismiss" aria-label="إخفاء">✕</button>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="?p=home" data-go="home"><img src="assets/img/logo.jpg" alt="" width="150" height="150"><span data-i18n="brand">الشعراوي آرت</span></a>
+    <nav class="rooms" data-i18n-attr="aria-label:nav.label">
+      <a href="?p=bedrooms" data-go="bedrooms" data-i18n="nav.bedrooms">غرف النوم</a>
+      <a href="?p=dining" data-go="dining" data-i18n="nav.dining">السفرة</a>
+      <a href="?p=salons" data-go="salons" data-i18n="nav.salons">الصالون</a>
+      <a href="?p=showroom" data-go="showroom" data-i18n="nav.showroom">المعرض</a>
+    </nav>
+    <button type="button" class="tool" data-lang-toggle></button>
+    <button type="button" class="tool" data-order-open><span data-i18n="order.open">طلبك</span> <span data-count></span></button>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="site-foot">
+    <a href="tel:+201094221166"><bdi dir="ltr">0109 422 1166</bdi></a>
+    <a href="https://www.instagram.com/elshaarawyart_furniture/" target="_blank" rel="noopener"><bdi lang="en" dir="ltr">@elshaarawyart_furniture</bdi></a>
+    <small>© <span data-year></span> <span lang="en">CLICK Digital Agency</span> · <span data-i18n="foot.rights">كل الحقوق محفوظة</span></small>
+  </footer>
+  <dialog data-order aria-labelledby="order-h"><div class="sheet"></div></dialog>
+  <script>
+    const WHATSAPP = '201094221166';
+    const I18N = {
+      ar: {
+        'meta.title': 'الشعراوي آرت للأثاث | غرف نوم وسفرة وصالون، التجمع الأول',
+        'meta.description': 'غرف نوم وسفرة وصالونات من الزان الروماني. اختار الطقم، حدد القطع اللي محتاجها، واسأل عن السعر مرة واحدة.',
+        'a11y.skip': 'تخطي إلى المحتوى', 'concept.note': 'نموذج تجريبي للمراجعة · ليس الموقع الرسمي', 'concept.by': 'تصميم CLICK', 'concept.dismiss': 'إخفاء',
+        'foot.rights': 'كل الحقوق محفوظة', 'brand': 'الشعراوي آرت', 'nav.label': 'أقسام البيت',
+        'nav.bedrooms': 'غرف النوم', 'nav.dining': 'السفرة', 'nav.salons': 'الصالون', 'nav.showroom': 'المعرض', 'order.open': 'طلبك',
+        'home.h': 'أوضة النوم والسفرة والصالون، كلهم من بيت واحد', 'home.lead': 'عشر أطقم من الشعراوي آرت في التجمع الأول. اختار الطقم، حدد القطع اللي محتاجها، واسأل عن السعر مرة واحدة.',
+        'home.fresh': 'آخر اللي نزل على إنستجرام', 'home.stuff': 'الخشب والقماش',
+        'st1.h': 'زان روماني', 'st1.p': 'أغلب الأطقم زان روماني طبيعي أو زان أحمر روماني. النوع مكتوب عند كل طقم.',
+        'st2.h': 'جوبلان تركي', 'st2.p': 'قماش مستورد في صالون رويال وسفرة رونز، وموجود كمان في صالون فاليو.',
+        'st3.h': 'نحاس', 'st3.p': 'سفرة دهب ورونز بتفاصيل نحاس على الخشب.',
+        'bedrooms.h': 'غرف النوم', 'bedrooms.lead': 'أربع غرف كلاسيك، وغرفة مودرن للي فاكر إن الشعراوي آرت كلاسيك وبس.',
+        'dining.h': 'السفرة', 'dining.lead': 'تلات سفر، كل واحدة بتمن كراسي وبوفيه ونيش. اتنين بالنحاس، وواحدة فاتحة بألوان هادية.',
+        'salons.h': 'الصالون', 'salons.lead': 'واحد مدهب بالجوبلان، وواحد هادي بخشب غامق.',
+        'ask.h': 'في بالك حاجة تانية؟', 'ask.p': 'ابعت صورة الموديل أو مقاس الأوضة، والمعرض يرد عليك.', 'ask.b': 'اسأل على واتساب',
+        'wa.q': 'السلام عليكم، شفت موقع الشعراوي آرت وعندي سؤال: ',
+        'p.wood': 'الخشب', 'p.fabric': 'القماش', 'p.detail': 'التفاصيل', 'p.parts': 'مكونة من', 'p.parts.hint': 'شيل العلامة من أي قطعة مش محتاجها.',
+        'p.unlisted': 'المعرض لسه ما نشرش قايمة القطع والمقاسات للطقم ده. اطلبه وهيبعتولك التفاصيل مع السعر.',
+        'p.add': 'ضيفه لطلبك', 'p.added': 'افتح طلبك', 'p.update': 'حدّث طلبك', 'p.none': 'اختار قطعة واحدة على الأقل.',
+        'p.price': 'السعر مش منشور. بتبعت الطلب على واتساب، والمعرض يرد بسعر القطع اللي اخترتها.', 'p.video': 'شوف الفيديو', 'p.angle': 'صورة', 'p.see': 'شوف صورة',
+        'full': 'الطقم كامل', 'some': 'قطع مختارة',
+        'next.piece': 'اللي بعده', 'next.room': 'كمّل على',
+        'show.h': 'المعرض في التجمع الأول', 'show.addr': 'فيلا 227، التجمع الأول، القاهرة الجديدة', 'show.p': 'تعالى شوف الخشب والقماش على الطبيعة. اتصل قبل ما تيجي عشان تتأكد إن الطقم اللي عاجبك معروض.',
+        'show.map': 'الطريق على الخريطة', 'show.said': '4.2 من 5 على جوجل، من 33 تقييم', 'show.by': 'تقييم على جوجل', 'show.alt': 'سفرة دهب، ترابيزة وكراسي وبوفيه ونيش',
+        'o.h': 'طلبك', 'o.close': 'إغلاق', 'o.empty': 'لسه ما اخترتش حاجة. افتح أي طقم وضيفه هنا.', 'o.start': 'ابدأ بغرف النوم', 'o.remove': 'شيله',
+        'o.name': 'اسمك', 'o.area': 'المنطقة', 'o.note': 'ملاحظات (مقاس الأوضة، لون، ميعاد)', 'o.err': 'اكتب اسمك عشان المعرض يعرف يرد عليك.', 'o.send': 'ابعت الطلب على واتساب', 'o.after': 'هيفتح واتساب والرسالة مكتوبة. المعرض يرد بالسعر والمتاح.',
+        'm.hi': 'السلام عليكم، ممكن أعرف سعر:', 'm.name': 'الاسم', 'm.area': 'المنطقة', 'm.note': 'ملاحظات', 'm.ask': 'السعر والمتاح ومدة التسليم كام؟'
+      },
+      en: {
+        'meta.title': 'Elshaarawy Art Furniture | Bedrooms, dining and salons, New Cairo',
+        'meta.description': 'Bedrooms, dining sets and salons in Romanian beech. Pick a set, keep the pieces you need, and ask for the price once.',
+        'a11y.skip': 'Skip to content', 'concept.note': 'Concept preview · not the official site', 'concept.by': 'Designed by CLICK', 'concept.dismiss': 'Dismiss',
+        'foot.rights': 'All rights reserved', 'brand': 'Elshaarawy Art', 'nav.label': 'Rooms',
+        'nav.bedrooms': 'Bedrooms', 'nav.dining': 'Dining', 'nav.salons': 'Salons', 'nav.showroom': 'Showroom', 'order.open': 'Order',
+        'home.h': 'The bedroom, the dining room and the salon, all from one house', 'home.lead': 'Ten sets from Elshaarawy Art in First Settlement, New Cairo. Pick a set, keep the pieces you need, and ask for the price once.',
+        'home.fresh': 'Latest on Instagram', 'home.stuff': 'Wood and fabric',
+        'st1.h': 'Romanian beech', 'st1.p': 'Most sets are natural or red Romanian beech. Each set says which.',
+        'st2.h': 'Turkish gobelin', 'st2.p': 'Imported for the Royal salon and the Ronze dining set, and used on the Value salon too.',
+        'st3.h': 'Brass', 'st3.p': 'The Dahab and Ronze dining sets carry brass detail on the wood.',
+        'bedrooms.h': 'Bedrooms', 'bedrooms.lead': 'Four classic rooms, and a modern one for anyone who thinks Elshaarawy only does classic.',
+        'dining.h': 'Dining', 'dining.lead': 'Three dining sets, each with eight chairs, a buffet and a glass cabinet or two. Two in brass, one in pale, quiet colours.',
+        'salons.h': 'Salons', 'salons.lead': 'One gilded, in gobelin. One calm, in dark wood.',
+        'ask.h': 'Have something else in mind?', 'ask.p': 'Send a photo of the model or your room size and the showroom will answer.', 'ask.b': 'Ask on WhatsApp',
+        'wa.q': 'Hello, I saw the Elshaarawy Art site and have a question: ',
+        'p.wood': 'Wood', 'p.fabric': 'Fabric', 'p.detail': 'Detail', 'p.parts': 'In this set', 'p.parts.hint': 'Untick anything you do not need.',
+        'p.unlisted': 'The showroom has not published the piece list or sizes for this set. Ask for it and they will send the details with the price.',
+        'p.add': 'Add to your order', 'p.added': 'Open your order', 'p.update': 'Update your order', 'p.none': 'Choose at least one piece.',
+        'p.price': 'The price is not published. You send the order on WhatsApp and the showroom replies with a price for the pieces you chose.', 'p.video': 'Watch the video', 'p.angle': 'Photo', 'p.see': 'See photo of',
+        'full': 'Full set', 'some': 'Chosen pieces',
+        'next.piece': 'Next', 'next.room': 'Continue to',
+        'show.h': 'The showroom in First Settlement', 'show.addr': 'Villa 227, First Settlement, New Cairo', 'show.p': 'See the wood and fabric for yourself. Call before you come to check that the set you like is on display.',
+        'show.map': 'Get directions', 'show.said': '4.2 out of 5 on Google, from 33 reviews', 'show.by': 'Google review', 'show.alt': 'The Dahab dining set: table, chairs, buffet and cabinets',
+        'o.h': 'Your order', 'o.close': 'Close', 'o.empty': 'Nothing chosen yet. Open any set and add it here.', 'o.start': 'Start with bedrooms', 'o.remove': 'Remove',
+        'o.name': 'Name for the order', 'o.area': 'Area', 'o.note': 'Notes (room size, colour, timing)', 'o.err': 'Add a name so the showroom can reply to you.', 'o.send': 'Send order on WhatsApp', 'o.after': 'WhatsApp opens with the message written. The showroom replies with price and availability.',
+        'm.hi': 'Hello, I would like the price of:', 'm.name': 'Name', 'm.area': 'Area', 'm.note': 'Notes', 'm.ask': 'What are the price, availability and delivery time?'
+      }
+    };
+    /* ---------- THE HOUSE: rooms, pieces, and the walk between them ---------- */
+    (function () {
+      const PART = {
+        bed: ['سرير', 'Bed'], ns: ['2 كومود', '2 nightstands'], dr: ['تسريحة', 'Dresser'], drf: ['تسريحة بالبرواز', 'Dresser with framed mirror'], ch: ['كرسي تسريحة', 'Dresser chair'], pf: ['بف', 'Pouf'],
+        wd: ['دولاب', 'Wardrobe'], cf: ['شيفونيرة', 'Chiffonier'], hg: ['شماعة', 'Coat stand'],
+        tb: ['ترابيزة', 'Table'], tg: ['ترابيزة زجاج', 'Glass-top table'], c8: ['8 كراسي', '8 chairs'], bf: ['بوفيه', 'Buffet'], bm: ['بوفيه بالرخام', 'Buffet with marble top'], n1: ['نيش', 'Glass cabinet'], n2: ['2 نيش', '2 glass cabinets'],
+        s3: ['كنبة 3 مقاعد', '3-seat sofa'], s2: ['كنبة 2 مقعد', '2-seat sofa'], a2: ['2 كرسي', '2 armchairs'], ct: ['ترابيزة وسط', 'Centre table'], st: ['2 ترابيزة سايد (هدية)', '2 side tables (gift)']
+      };
+      const NAT = ['زان روماني طبيعي', 'Natural Romanian beech'], RED = ['زان أحمر روماني', 'Red Romanian beech'];
+      // n: name, w: wall colour taken from the photo, shots: photos after the cover, parts: [part, photo]
+      const PIECES = {
+        crest: { room: 'bedrooms', n: ['كريست', 'Crest'], w: '#d6c8b8', wood: NAT, reel: 'DXmlEt3DI_2', shots: ['bed', 'chair', 'dresser', 'nightstand', 'wardrobe', 'drawers'], parts: [['bed', 'bed'], ['ns', 'nightstand'], ['dr', 'dresser'], ['ch', 'chair'], ['wd', 'wardrobe'], ['cf', 'drawers'], ['hg', 'dresser']] },
+        marbella: { room: 'bedrooms', n: ['Marbella', 'Marbella'], w: '#dacfbf', wood: RED, reel: 'DhLR7_tCVXV', shots: ['wardrobe', 'chair', 'drawers'], parts: [['bed', 'room'], ['ns', 'room'], ['dr'], ['ch', 'chair'], ['wd', 'wardrobe'], ['cf', 'drawers']] },
+        zahra: { room: 'bedrooms', n: ['زهرة', 'Zahra'], w: '#dad1bd', reel: 'DgaYkF-ld1u', shots: ['headboard', 'dresser', 'chair', 'wardrobe', 'carving'], parts: [['bed', 'headboard'], ['ns', 'room'], ['drf', 'dresser'], ['ch', 'chair'], ['wd', 'wardrobe'], ['cf'], ['hg']] },
+        chic: { room: 'bedrooms', n: ['Chic', 'Chic'], w: '#dacbb4', wood: NAT, reel: 'DgnaIozE-8A', shots: ['dresser', 'drawers', 'carving'], parts: [] },
+        glow: { room: 'bedrooms', n: ['Glow', 'Glow'], w: '#dcdad9', cover: 'dresser', reel: 'DhQgCw7kkTZ', shots: ['bed', 'nightstand', 'wardrobe'], parts: [['bed', 'bed'], ['ns', 'nightstand'], ['wd', 'wardrobe'], ['dr', 'dresser'], ['pf', 'dresser']] },
+        dahab: { room: 'dining', n: ['دهب', 'Dahab'], w: '#dcd0bf', wood: NAT, detail: ['نحاس', 'Brass'], reel: 'DWeeIyJjLqs', shots: ['top', 'chair', 'buffet', 'cabinet', 'wide'], parts: [['tb', 'top'], ['c8', 'chair'], ['bf', 'buffet'], ['n2', 'cabinet']] },
+        ronze: { room: 'dining', n: ['Ronze', 'Ronze'], w: '#dacaba', sharp: 1, wood: RED, detail: ['نحاس', 'Brass'], fabric: ['جوبلان تركي مستورد', 'Imported Turkish gobelin'], reel: 'DXPeLSsDHTQ', shots: ['chair', 'buffet', 'cabinet'], parts: [['tb', 'room'], ['c8', 'chair'], ['bf', 'buffet'], ['n1', 'cabinet']] },
+        lilyan: { room: 'dining', n: ['ليليان', 'Lilyan'], w: '#d6d1c7', sharp: 1, wood: ['زان روماني', 'Romanian beech'], reel: 'DeuHVMeDTLE', shots: ['table', 'chair', 'buffet', 'cabinet', 'carving'], parts: [['tg', 'table'], ['c8', 'chair'], ['bm', 'buffet'], ['n2', 'cabinet']] },
+        value: { room: 'salons', n: ['Value', 'Value'], w: '#decfb8', wood: NAT, fabric: ['جوبلان تركي', 'Turkish gobelin'], reel: 'Dg5ZafrD_sU', shots: ['long', 'armchair', 'table', 'side', 'sofa'], parts: [['s3', 'long'], ['s2', 'room'], ['a2', 'armchair'], ['ct', 'table'], ['st', 'side']] },
+        royal: { room: 'salons', n: ['Royal', 'Royal'], w: '#ded5c0', wood: ['زان أحمر روماني طبيعي', 'Natural red Romanian beech'], fabric: ['جوبلان تركي مستورد', 'Imported Turkish gobelin'], reel: 'DhDpyy1iqUS', shots: ['chair', 'seat', 'carving'], parts: [] }
+      };
+      const KIND = { bedrooms: ['غرفة نوم', 'bedroom'], dining: ['سفرة', 'dining set'], salons: ['صالون', 'salon'] };
+      const ROOMS = ['bedrooms', 'dining', 'salons'];
+      const LATEST = ['glow', 'marbella', 'royal', 'value'];
+      const WALL = '#ded4c4';
+      const IG = 'https://www.instagram.com/elshaarawyart_furniture/reel/';
+      const MAP = 'https://maps.app.goo.gl/mV29NKc7QyoDKUZq8';
+      const root = document.documentElement, app = document.getElementById('main'), dlg = document.querySelector('[data-order]'), sheet = dlg.querySelector('.sheet');
+      const ids = Object.keys(PIECES), inRoom = (r) => ids.filter((i) => PIECES[i].room === r);
+      const L = () => (root.lang === 'en' ? 1 : 0);
+      const t = (k) => I18N[L() ? 'en' : 'ar'][k];
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const plain = (id) => { const p = PIECES[id], k = KIND[p.room][L()]; return L() ? p.n[1] + ' ' + k : k + ' ' + p.n[0]; };
+      const title = (id) => { const p = PIECES[id], k = KIND[p.room][L()]; return L() ? p.n[1] + ' ' + k : k + ' ' + (/[a-z]/i.test(p.n[0]) ? `<span lang="en">${p.n[0]}</span>` : p.n[0]); };
+      const cover = (id) => PIECES[id].cover || 'room';
+      const BIG = ['crest-room', 'zahra-room', 'dahab-room'];
+      const pic = (id, shot, o = {}) => {
+        const f = id + '-' + shot, big = BIG.includes(f), top = f === 'crest-chair' || f === 'crest-nightstand';
+        return `<img class="ph${o.cls ? ' ' + o.cls : ''}" src="assets/img/${f}.jpg" width="${big ? 906 : 638}" height="${big ? 1208 : top ? 842 : 850}" alt="${esc(o.alt == null ? plain(id) : o.alt)}"${o.key ? ` data-vt="${id}"` : ''}${o.lazy ? ' loading="lazy"' : ''} decoding="async">`;
+      };
+      const parts = (id) => PIECES[id].parts.map((x) => PART[x[0]][L()]);
+      const list = (p) => (L() ? p.map((x, i) => (i ? x.toLowerCase() : x)).join(', ') : p.join('، '));
+      const sum = (id) => { const p = parts(id), w = PIECES[id].wood; return p.length ? list(p) : w ? w[L()] : ''; };
+      const href = (r) => '?p=' + r;
+      const melt = (id) => (PIECES[id].sharp ? '' : 'melt');
+
+      /* order, kept between visits */
+      let order = {};
+      try { order = JSON.parse(localStorage.getItem('order') || '{}') || {}; } catch (e) {}
+      Object.keys(order).forEach((k) => { if (!PIECES[k]) delete order[k]; });
+      const who = { name: '', area: '', note: '' };
+      const save = () => { try { localStorage.setItem('order', JSON.stringify(order)); } catch (e) {} count(); };
+      const count = () => { const n = Object.keys(order).length; document.querySelector('[data-count]').textContent = n ? '(' + n + ')' : ''; };
+
+      /* views */
+      const nextOf = (r) => {
+        if (r === 'home') return 'bedrooms';
+        if (PIECES[r]) { const l = inRoom(PIECES[r].room), i = l.indexOf(r); return l[i + 1] || (ROOMS[ROOMS.indexOf(PIECES[r].room) + 1] || 'showroom'); }
+        return { bedrooms: 'dining', dining: 'salons', salons: 'showroom' }[r];
+      };
+      const nextHtml = (r) => {
+        const n = nextOf(r); if (!n) return '';
+        const id = PIECES[n] ? n : n === 'showroom' ? null : inRoom(n)[0];
+        const img = id ? pic(id, cover(id), { key: 1, cls: melt(id), lazy: 1, alt: '' }) : `<img class="ph melt" src="assets/img/dahab-wide.jpg" width="638" height="850" alt="" data-vt="showroom" loading="lazy">`;
+        const h = PIECES[n] ? `${t('next.piece')}: ${title(n)}` : `${t('next.room')} ${t('nav.' + n)}`;
+        return `<a class="next" href="${href(n)}" data-go="${n}" data-wall="${id ? PIECES[id].w : WALL}"><h2>${h}</h2><div class="peek">${img}</div></a>`;
+      };
+      const card = (id, o = {}) => `<li data-wall="${PIECES[id].w}"><a class="go" href="${href(id)}" data-go="${id}">${pic(id, cover(id), { key: 1, lazy: o.lazy })}<span class="name">${title(id)}</span><span class="meta">${o.short ? (PIECES[id].wood ? PIECES[id].wood[L()] : '') : sum(id)}</span></a></li>`;
+      const VIEW = {
+        home: () => `<section class="open" data-wall="${WALL}"><div><h1 tabindex="-1">${t('home.h')}</h1><p class="lead">${t('home.lead')}</p></div>
+          <ul class="doors">${ROOMS.map((r) => { const id = inRoom(r)[0]; return `<li><a class="go" href="${href(r)}" data-go="${r}">${pic(id, cover(id), { key: 1, alt: '' })}<span class="name">${t('nav.' + r)}</span></a></li>`; }).join('')}</ul></section>
+          <section class="block"><h2>${t('home.fresh')}</h2><ul class="fresh">${LATEST.map((i) => card(i, { short: 1, lazy: 1 })).join('')}</ul></section>
+          <section class="block" data-wall="#dcd1c2"><h2>${t('home.stuff')}</h2><div class="stuff">${[['zahra', 'carving'], ['royal', 'chair'], ['dahab', 'buffet']].map((x, i) => `<div>${pic(x[0], x[1], { lazy: 1 })}<h3>${t('st' + (i + 1) + '.h')}</h3><p>${t('st' + (i + 1) + '.p')}</p></div>`).join('')}</div></section>`,
+        room: (r) => `<h1 tabindex="-1">${t(r + '.h')}</h1><p class="lead">${t(r + '.lead')}</p><ul class="set">${inRoom(r).map((i, n) => card(i, { lazy: n > 1 })).join('')}${r === 'dining' ? '' : `<li class="ask"><h2>${t('ask.h')}</h2><p>${t('ask.p')}</p>${ask('btn quiet')}</li>`}</ul>`,
+        showroom: () => `<section class="visit" data-wall="${WALL}"><img class="ph melt" src="assets/img/dahab-wide.jpg" width="638" height="850" alt="${t('show.alt')}" data-vt="showroom"><div><h1 tabindex="-1">${t('show.h')}</h1><address>${t('show.addr')}<br><a class="tel" href="tel:+201094221166"><bdi dir="ltr">0109 422 1166</bdi></a></address><p class="lead">${t('show.p')}</p><div class="buy" style="position:static;border:0">
+          <a class="btn" href="${MAP}" target="_blank" rel="noopener">${t('show.map')}</a>${ask('btn quiet')}</div></div></section>
+          <section class="block"><h2>${t('show.said')}</h2><div class="said" lang="en" dir="ltr">${[['Amazing quality, elegant designs, and exceptional service! Every piece of furniture is beautifully crafted…', 'Yassmen Sa3ed'], ['It’s a very nice furniture store …great selection modern and classic …reliable and great service', 'Murtaza Hamid']].map((q) => `<blockquote>“${q[0]}”<footer><bdi>${q[1]}</bdi>, <span lang="${root.lang}">${t('show.by')}</span></footer></blockquote>`).join('')}</div></section>`,
+        piece: (id) => {
+          const p = PIECES[id], all = [cover(id), ...p.shots], sel = picked[id];
+          const facts = [['p.wood', p.wood], ['p.fabric', p.fabric], ['p.detail', p.detail]].filter((f) => f[1]);
+          return `<article class="piece"><div class="stage"><figure>${pic(id, cover(id), { key: 1, cls: melt(id) })}</figure>
+            <div class="angles">${all.map((s, i) => `<button type="button" data-shot="${s}"${i ? '' : ' data-on'} aria-label="${t('p.angle')} ${i + 1}">${pic(id, s, { alt: '' })}</button>`).join('')}</div></div>
+            <div><h1 tabindex="-1">${title(id)}</h1>
+            ${facts.length ? `<dl class="facts">${facts.map((f) => `<dt>${t(f[0])}</dt><dd>${f[1][L()]}</dd>`).join('')}</dl>` : ''}
+            ${p.parts.length ? `<fieldset class="parts"><legend>${t('p.parts')}</legend><p class="meta">${t('p.parts.hint')}</p>${p.parts.map((x, i) => `<div class="part"><label><input type="checkbox" data-part="${i}"${sel.includes(i) ? ' checked' : ''}><span>${PART[x[0]][L()]}</span></label>${x[1] ? `<button type="button" data-shot="${x[1]}" aria-label="${t('p.see')} ${PART[x[0]][L()]}">${pic(id, x[1], { alt: '', lazy: 1 })}</button>` : ''}</div>`).join('')}</fieldset>` : `<p class="lead">${t('p.unlisted')}</p>`}
+            <p class="err" data-none hidden>${t('p.none')}</p>
+            <div class="buy"><button type="button" class="btn" data-add="${id}"></button><a class="btn quiet" href="${IG}${p.reel}/" target="_blank" rel="noopener">${t('p.video')}</a></div>
+            ${p.parts.length ? `<p class="small">${t('p.price')}</p>` : ''}
+            </div></article>`;
+        }
+      };
+      const ask = (cls) => `<a class="${cls}" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t('wa.q'))}" target="_blank" rel="noopener">${t('ask.b')}</a>`;
+      const picked = {};
+      const valid = (r) => r === 'home' || r === 'showroom' || ROOMS.includes(r) || !!PIECES[r];
+      const fromUrl = () => { let r = null; try { r = new URLSearchParams(location.search).get('p'); } catch (e) {} return valid(r) ? r : 'home'; };
+      let cur = fromUrl();
+
+      const wall = (c) => root.style.setProperty('--wall', c);
+      const addLabel = () => {
+        const b = app.querySelector('[data-add]'); if (!b) return;
+        const id = b.dataset.add, o = order[id];
+        b.textContent = !o ? t('p.add') : String(o) === String(picked[id]) ? t('p.added') : t('p.update');
+      };
+      const render = () => {
+        const p = PIECES[cur];
+        if (p && !picked[cur]) picked[cur] = order[cur] ? [...order[cur]] : p.parts.map((x, i) => i);
+        app.innerHTML = (p ? VIEW.piece(cur) : ROOMS.includes(cur) ? VIEW.room(cur) : VIEW[cur]()) + nextHtml(cur);
+        const here = p ? p.room : cur;
+        document.querySelectorAll('.rooms a').forEach((a) => { if (a.dataset.go === here) a.setAttribute('aria-current', p ? 'true' : 'page'); else a.removeAttribute('aria-current'); });
+        document.title = cur === 'home' ? t('meta.title') : (p ? plain(cur) : t('nav.' + cur)) + ' | ' + t('brand');
+        addLabel(); count(); tint();
+      };
+
+      /* the wall takes the colour of whatever is in front of you */
+      const tint = () => {
+        if (PIECES[cur]) { const n = app.querySelector('.next'); wall(n && n.getBoundingClientRect().top < innerHeight * .45 ? n.dataset.wall : PIECES[cur].w); return; }
+        let best = null, d = 1e9;
+        app.querySelectorAll('[data-wall]').forEach((el) => { const r = el.getBoundingClientRect(), m = Math.abs((Math.max(r.top, 0) + Math.min(r.bottom, innerHeight)) / 2 - innerHeight / 2) + (r.bottom < 0 || r.top > innerHeight ? 1e6 : 0); if (m < d) { d = m; best = el; } });
+        wall(best && scrollY > 60 ? best.dataset.wall : ROOMS.includes(cur) ? PIECES[inRoom(cur)[0]].w : WALL);
+      };
+      let tick = 0;
+      addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; tint(); }); }, { passive: true });
+
+      /* walking: photos that exist in both views travel; everything else crossfades */
+      const places = new Map();
+      const nameAll = (first) => {
+        const seen = new Set(), list = [...app.querySelectorAll('[data-vt]')];
+        list.forEach((im) => { im.style.viewTransitionName = ''; });
+        if (first) list.sort((a, b) => (b === first) - (a === first));
+        return list.filter((im) => { const r = im.getBoundingClientRect(), k = im.dataset.vt; if (seen.has(k) || r.bottom < 0 || r.top > innerHeight || !r.width) return false; seen.add(k); im.style.viewTransitionName = 'piece-' + k; return true; });
+      };
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      const go = (r, o = {}) => {
+        if (!valid(r)) return;
+        places.set(cur, scrollY);
+        const same = r === cur;
+        const swap = () => {
+          cur = r;
+          if (!same) render();
+          scrollTo(0, o.back ? places.get(r) || 0 : 0);
+          tint();
+        };
+        if (!o.back && !same) { try { const u = new URL(location.href); u.searchParams.set('p', r); u.hash = ''; history.pushState(null, '', u); } catch (e) {} }
+        const done = () => { const h = app.querySelector('h1'); if (h && !same) h.focus({ preventScroll: true }); };
+        if (same || !document.startViewTransition || still.matches || document.hidden) { swap(); done(); return; }
+        const old = nameAll(o.img);
+        const vt = document.startViewTransition(async () => {
+          old.forEach((im) => { im.style.viewTransitionName = ''; });
+          root.style.transition = 'none';
+          swap();
+          const now = nameAll(PIECES[r] ? app.querySelector('.stage [data-vt]') : null);
+          await Promise.race([Promise.all(now.map((im) => im.decode().catch(() => {}))), new Promise((ok) => setTimeout(ok, 350))]);
+          vt.finished.finally(() => { now.forEach((im) => { im.style.viewTransitionName = ''; }); root.style.transition = ''; });
+        });
+        vt.ready.catch(() => {});
+        done2(vt, done);
+      };
+      const done2 = (vt, fn) => vt.updateCallbackDone.then(fn, fn);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      addEventListener('popstate', () => { const r = fromUrl(); if (r !== cur) go(r, { back: 1 }); });
+
+      const show = (shot) => {
+        const fig = app.querySelector('.stage figure'), first = fig.firstElementChild, isCover = shot === cover(cur);
+        while (fig.children.length > 1) fig.lastElementChild.remove();
+        first.style.visibility = isCover ? '' : 'hidden';
+        if (!isCover) fig.insertAdjacentHTML('beforeend', pic(cur, shot, { cls: 'in' }));
+        app.querySelectorAll('.angles button').forEach((b) => b.toggleAttribute('data-on', b.dataset.shot === shot));
+        if (fig.getBoundingClientRect().bottom < 160) scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
+      };
+
+      /* order sheet */
+      const message = () => [t('m.hi'), ...Object.keys(order).map((id) => {
+        const all = PIECES[id].parts.length, sel = order[id];
+        const what = !all || sel.length === all ? t('full') : t('some') + ': ' + list(sel.map((i) => parts(id)[i]));
+        return '• ' + plain(id) + ' (' + what + ')\n' + IG + PIECES[id].reel + '/';
+      }), who.name && t('m.name') + ': ' + who.name, who.area && t('m.area') + ': ' + who.area, who.note && t('m.note') + ': ' + who.note, t('m.ask')].filter(Boolean).join('\n');
+      const link = () => { const a = sheet.querySelector('[data-send]'); if (a) a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message()); };
+      const sheetHtml = () => {
+        const chosen = Object.keys(order);
+        sheet.innerHTML = `<header><h2 id="order-h">${t('o.h')}</h2><button type="button" class="tool" data-order-close>${t('o.close')}</button></header>` + (chosen.length ? chosen.map((id) => {
+          const all = PIECES[id].parts.length, sel = order[id], full = !all || sel.length === all;
+          return `<div class="row">${pic(id, cover(id), { alt: '' })}<div><span class="name">${title(id)}</span><span class="meta">${full ? t('full') : list(sel.map((i) => parts(id)[i]))}</span><button type="button" data-remove="${id}" aria-label="${t('o.remove')} ${esc(plain(id))}">${t('o.remove')}</button></div></div>`;
+        }).join('') + `<label class="field">${t('o.name')}<input name="name" autocomplete="name" value="${esc(who.name)}"></label><p class="err" data-err role="alert" hidden>${t('o.err')}</p>
+          <label class="field">${t('o.area')}<input name="area" autocomplete="address-level2" value="${esc(who.area)}"></label>
+          <label class="field">${t('o.note')}<textarea name="note" rows="3">${esc(who.note)}</textarea></label>
+          <a class="btn" data-send target="_blank" rel="noopener" href="#">${t('o.send')}</a><p class="small">${t('o.after')}</p>` : `<p class="lead">${t('o.empty')}</p><a class="btn" href="${href('bedrooms')}" data-go="bedrooms">${t('o.start')}</a>`);
+        link();
+      };
+      const openOrder = () => { sheetHtml(); if (!dlg.open) dlg.showModal(); document.body.style.overflow = 'hidden'; };
+      dlg.addEventListener('close', () => { document.body.style.overflow = ''; });
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      sheet.addEventListener('input', (e) => { if (e.target.name in who) { who[e.target.name] = e.target.value.trim(); link(); if (who.name) sheet.querySelector('[data-err]').hidden = true; } });
+
+      document.addEventListener('change', (e) => {
+        const c = e.target.closest('[data-part]'); if (!c) return;
+        picked[cur] = [...app.querySelectorAll('[data-part]:checked')].map((x) => +x.dataset.part);
+        app.querySelector('[data-none]').hidden = picked[cur].length > 0; addLabel();
+      });
+      document.addEventListener('click', (e) => {
+        const q = (s) => e.target.closest(s);
+        let el;
+        if ((el = q('[data-go]'))) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+          e.preventDefault(); if (dlg.open) dlg.close();
+          go(el.dataset.go, { img: el.querySelector('[data-vt]') });
+        } else if ((el = q('[data-shot]'))) show(el.dataset.shot);
+        else if ((el = q('[data-add]'))) {
+          const id = el.dataset.add;
+          if (PIECES[id].parts.length && !picked[id].length) { app.querySelector('[data-none]').hidden = false; return; }
+          order[id] = [...picked[id]]; save(); addLabel(); openOrder();
+        } else if (q('[data-order-open]')) openOrder();
+        else if (q('[data-order-close]')) dlg.close();
+        else if ((el = q('[data-remove]'))) { delete order[el.dataset.remove]; save(); addLabel(); sheetHtml(); sheet.querySelector('button').focus(); }
+        else if (q('[data-send]') && !who.name) { e.preventDefault(); sheet.querySelector('[data-err]').hidden = false; sheet.querySelector('[name=name]').focus(); }
+      });
+      document.addEventListener('langchange', () => { const y = scrollY; render(); scrollTo(0, y); if (dlg.open) sheetHtml(); });
+    })();
+    /* ---------- ENGINE (keep) ---------- */
+    (function () {
+      const root = document.documentElement;
+      const LANGS = Object.keys(I18N);
+      const DEFAULT = root.dataset.defaultLang || LANGS[0];
+      const RTL = ['ar', 'fa', 'he', 'ur'];
+      const missing = new Set();
+
+      // Fail loudly during the build if a key exists in one language but not the other.
+      LANGS.forEach((a) => LANGS.forEach((b) => Object.keys(I18N[a]).forEach((k) => { if (!(k in I18N[b])) missing.add(b + ':' + k); })));
+      if (missing.size) console.error('[i18n] keys missing in one language:', [...missing]);
+
+      const t = (lang, key) => {
+        const v = I18N[lang] && I18N[lang][key];
+        if (v == null) { console.error('[i18n] missing', lang, key); return null; }
+        return v;
+      };
+      const pick = () => {
+        const q = new URLSearchParams(location.search).get('lang');
+        if (LANGS.includes(q)) return q;
+        try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+        return DEFAULT;
+      };
+      const apply = (lang) => {
+        root.lang = lang;
+        root.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-i18n]').forEach((el) => { const v = t(lang, el.dataset.i18n); if (v != null) el.textContent = v; });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = t(lang, el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
+        document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+          el.dataset.i18nAttr.split(';').forEach((pair) => {
+            const [attr, key] = pair.split(':').map((s) => s && s.trim());
+            if (!attr || !key) return;
+            const v = t(lang, key);
+            if (v != null) el.setAttribute(attr, v);
+          });
+        });
+        // WhatsApp links carry a prefilled message in the visitor's language: <a data-wa="wa.key">
+        document.querySelectorAll('[data-wa]').forEach((a) => {
+          const msg = t(lang, a.dataset.wa);
+          a.href = 'https://wa.me/' + WHATSAPP + (msg ? '?text=' + encodeURIComponent(msg) : '');
+        });
+        // The switch always shows the OTHER language, written in that language.
+        const other = LANGS.find((l) => l !== lang) || lang;
+        document.querySelectorAll('[data-lang-toggle]').forEach((b) => {
+          b.textContent = other === 'ar' ? 'عربي' : 'English';
+          b.lang = other;
+          b.setAttribute('aria-label', other === 'ar' ? 'التحويل إلى العربية' : 'Switch to English');
+        });
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        try { const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+      };
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-lang-toggle]');
+        if (b) apply(b.lang || (root.lang === 'ar' ? 'en' : 'ar'));
+      });
+      apply(pick());
+
+      /* In-page links scroll by script, so they work everywhere: on the live site, in file and data: previews and in embedded views.
+         Our own short glide (at most 0.7 s) instead of the browser's smooth scroll, which can wait or take 2 s on long pages.
+         It re-measures the target every frame (images loading above it cannot make it miss), stops if the visitor scrolls,
+         and a timer guarantees the landing even where animation frames are paused. Links in the phone menu jump at once. */
+      let glideFrame = 0, glideTimer = 0;
+      const glideTo = (getY, instant) => {
+        cancelAnimationFrame(glideFrame); clearTimeout(glideTimer);
+        const start = scrollY, dist = Math.abs(getY() - start);
+        if (instant || dist < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, getY()); return; }
+        const dur = Math.min(700, 280 + dist * 0.06), t0 = performance.now();
+        const stop = () => { cancelAnimationFrame(glideFrame); clearTimeout(glideTimer); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+        addEventListener('wheel', stop, { passive: true });
+        addEventListener('touchstart', stop, { passive: true });
+        const frame = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          scrollTo(0, start + (getY() - start) * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) glideFrame = requestAnimationFrame(frame); else stop();
+        };
+        glideFrame = requestAnimationFrame(frame);
+        glideTimer = setTimeout(() => { stop(); scrollTo(0, getY()); }, dur + 150);
+      };
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = decodeURIComponent(a.getAttribute('href').slice(1));
+        const target = id && document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        const head = document.querySelector('.site-header, header');
+        const targetY = () => {
+          const offset = head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().height + 12 : 12;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          return Math.min(max, Math.max(0, target.getBoundingClientRect().top + scrollY - offset));
+        };
+        glideTo(targetY, !!a.closest('#menu, [data-menu], [role="dialog"]'));
+        try { history.pushState(null, '', '#' + id); } catch (err) {}
+        if (!target.matches('a, button, input, select, textarea, [tabindex]')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+
+      document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+      const note = document.querySelector('[data-concept-banner]');
+      try { if (note && sessionStorage.getItem('conceptDismissed')) note.hidden = true; } catch (e) {}
+      document.querySelector('[data-concept-dismiss]')?.addEventListener('click', () => {
+        note.hidden = true;
+        try { sessionStorage.setItem('conceptDismissed', '1'); } catch (e) {}
+      });
+
+      // Safe reveal: IntersectionObserver, plus a scroll check so nothing stays hidden after fast scrolls,
+      // anchor jumps, or elements added later by script (the sweep re-queries every time).
+      const show = (el) => el.classList.add('is-in');
+      const pending = () => document.querySelectorAll('.reveal:not(.is-in)');
+      if (!('IntersectionObserver' in window)) { pending().forEach(show); return; }
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }),
+        { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+      pending().forEach((el) => io.observe(el));
+      let ticking = false;
+      const sweep = () => { ticking = false; pending().forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) show(el); }); };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
+      addEventListener('hashchange', sweep);
+      addEventListener('load', sweep);
+    })();
+  </script>
+</body>
+</html>
