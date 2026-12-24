@@ -64,7 +64,7 @@
        Never put .reveal on anything in the first screen (hero headline, hero CTA, header). */
     @media (prefers-reduced-motion: no-preference) {
       .js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
-      .reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+      .reveal { transition: opacity .7s ease, transform .7s var(--ease-out); }
     }
 
     /* Concept notice (keep, restyle to match the site; it must stay readable and must not cover the phone bar) */
@@ -76,7 +76,8 @@
 
     @property --wall { syntax: '<color>'; inherits: true; initial-value: #ded4c4; }
     :root { --ink: #2a120c; --soft: #50311f; --wood: #3a130d; --cream: #f8efe1; --line: rgba(42,18,12,.24);
-      --display: 'Marcellus', serif; --text: 'Figtree', sans-serif; --pad: clamp(18px, 4vw, 64px); --ease: cubic-bezier(.3,.7,.1,1); }
+      --display: 'Marcellus', serif; --text: 'Figtree', sans-serif; --pad: clamp(18px, 4vw, 64px); 
+      --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1); }
     :lang(ar) { --display: 'El Messiri', serif; --text: 'IBM Plex Sans Arabic', sans-serif; }
     html { background: var(--wall); }
     @media (prefers-reduced-motion: no-preference) { html { transition: --wall .9s ease; } }
@@ -84,6 +85,15 @@
     h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
     ul { list-style: none; }
     h1, h2, h3, .name { font-family: var(--display); font-weight: 400; line-height: 1.12; text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    ::selection { background: var(--wood); color: var(--cream); }
+    .tel, [data-count] { font-variant-numeric: tabular-nums; }
+    /* press feedback: any rule here that sets its own transition must list scale too */
+    @media (prefers-reduced-motion: no-preference) {
+      button, a.go .ph { transition: scale 160ms var(--ease-out); }
+      button:not(:disabled):active, .btn:active { scale: .97; }
+      a.go:active .ph { scale: .985; }
+    }
     :lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) .name { font-weight: 600; line-height: 1.4; }
     [lang="en"] { font-family: var(--text); }
     .name [lang="en"], h1 [lang="en"], h2 [lang="en"], h3 [lang="en"] { font-family: 'Marcellus', serif; font-weight: 400; }
@@ -93,10 +103,9 @@
     a { text-underline-offset: 5px; text-decoration-thickness: 1px; }
     button { cursor: pointer; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 26px; border: 1px solid var(--wood);
-      border-radius: 3px; background: var(--wood); color: var(--cream); text-decoration: none; font-weight: 600; text-align: center; transition: background-color .2s; }
-    .btn:hover { background: #571f15; }
+      border-radius: 3px; background: var(--wood); color: var(--cream); text-decoration: none; font-weight: 600; text-align: center; transition: background-color 150ms ease, scale 160ms var(--ease-out); }
     .btn.quiet { background: transparent; color: var(--ink); }
-    .btn.quiet:hover { background: rgba(42,18,12,.08); }
+    @media (hover: hover) and (pointer: fine) { .btn:hover { background: #571f15; } .btn.quiet:hover { background: rgba(42,18,12,.08); } }
 
     .concept-note { position: static; max-width: none; border-radius: 0; justify-content: center; padding: 3px 14px; background: var(--wood); color: var(--cream); backdrop-filter: none; font-family: var(--text); }
     .concept-note a { padding-block: 5px; }
@@ -168,8 +177,8 @@
     .stage { position: relative; }
     .stage figure { position: relative; }
     .stage .ph + .ph { position: absolute; inset: 0; }
-    .stage .in { animation: come .45s ease; }
-    @keyframes come { from { opacity: 0; } }
+    .stage .in { transition: opacity 220ms var(--ease-out); }
+    @starting-style { .stage .in { opacity: 0; } }
     .angles { display: flex; gap: 8px; margin-block-start: 10px; overflow-x: auto; scrollbar-width: none; padding: 3px; }
     .angles button { flex: 0 0 60px; padding: 0; border: 0; background: none; opacity: .72; border-radius: 2px; }
     .angles button[data-on] { opacity: 1; box-shadow: 0 0 0 2px var(--wood); }
@@ -201,6 +210,11 @@
       .stage .angles { justify-content: center; }
     }
 
+    @media (min-width: 1100px) { /* two columns keep the order button on the first screen */
+      .parts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+      .parts > legend, .parts > .meta { grid-column: 1 / -1; }
+    }
+
     /* showroom */
     .visit { display: grid; gap: 30px; }
     @media (max-width: 859px) { .visit .ph { aspect-ratio: 1; object-position: 50% 30%; } }
@@ -228,9 +242,13 @@
     /* your order */
     dialog { border: 0; padding: 0; color: var(--ink); background: var(--cream); width: min(480px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; position: fixed; inset-block: 0; inset-inline: auto 0; overscroll-behavior: contain; }
     dialog::backdrop { background: rgba(42,18,12,.45); }
-    @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: slide .38s var(--ease); } dialog[open]::backdrop { animation: come .3s; } }
-    @keyframes slide { from { transform: translateX(var(--from, 100%)); } }
+    /* opens like a drawer, closes faster; transitions, so it can reverse halfway */
+    dialog, dialog::backdrop { opacity: 0; transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-drawer), overlay 240ms allow-discrete, display 240ms allow-discrete; }
+    dialog { transform: translateX(var(--from, 100%)); }
     [dir="rtl"] dialog { --from: -100%; }
+    dialog[open], dialog[open]::backdrop { opacity: 1; transform: none; transition-duration: 200ms, 420ms, 420ms, 420ms; }
+    @starting-style { dialog[open], dialog[open]::backdrop { opacity: 0; } dialog[open] { transform: translateX(var(--from, 100%)); } }
+    @media (prefers-reduced-motion: reduce) { dialog { transform: none; } @starting-style { dialog[open] { transform: none; } } }
     .sheet { padding: 14px 22px 30px; }
     .sheet header { display: flex; justify-content: space-between; align-items: center; }
     .sheet h2 { font-size: 1.7rem; }
@@ -244,14 +262,13 @@
 
     /* the walk between views */
     ::view-transition { pointer-events: none; }
-    ::view-transition-group(*) { animation-duration: .62s; animation-timing-function: var(--ease); }
-    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .42s; }
+    ::view-transition-group(*) { animation-duration: 480ms; animation-timing-function: var(--ease-drawer); }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }
     ::view-transition-image-pair(*) { overflow: hidden; }
     ::view-transition-old(*), ::view-transition-new(*) { height: 100%; width: 100%; object-fit: cover; }
     ::view-transition-old(root), ::view-transition-new(root) { height: auto; object-fit: fill; }
     ::view-transition-group(header) { z-index: 9; }
     ::view-transition-group(here) { z-index: 10; }
-    @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
     a.visually-hidden:focus { position: fixed !important; width: auto; height: auto; clip: auto; inset-block-start: 8px; inset-inline-start: 8px; z-index: 99; padding: 12px 18px; background: var(--wood); color: var(--cream); }
   </style>
 </head>
@@ -296,7 +313,7 @@
         'st3.h': 'نحاس', 'st3.p': 'سفرة دهب ورونز بتفاصيل نحاس على الخشب.',
         'bedrooms.h': 'غرف النوم', 'bedrooms.lead': 'أربع غرف كلاسيك، وغرفة مودرن للي فاكر إن الشعراوي آرت كلاسيك وبس.',
         'dining.h': 'السفرة', 'dining.lead': 'تلات سفر، كل واحدة بتمن كراسي وبوفيه ونيش. اتنين بالنحاس، وواحدة فاتحة بألوان هادية.',
-        'salons.h': 'الصالون', 'salons.lead': 'واحد مدهب بالجوبلان، وواحد هادي بخشب غامق.',
+        'salons.h': 'الصالون', 'salons.lead': 'رويال مدهب وقماشه جوبلان منقوش، وفاليو قماشه فاتح على خشب غامق.',
         'ask.h': 'في بالك حاجة تانية؟', 'ask.p': 'ابعت صورة الموديل أو مقاس الأوضة، والمعرض يرد عليك.', 'ask.b': 'اسأل على واتساب',
         'wa.q': 'السلام عليكم، شفت موقع الشعراوي آرت وعندي سؤال: ',
         'p.wood': 'الخشب', 'p.fabric': 'القماش', 'p.detail': 'التفاصيل', 'p.parts': 'مكونة من', 'p.parts.hint': 'شيل العلامة من أي قطعة مش محتاجها.',
@@ -324,7 +341,7 @@
         'st3.h': 'Brass', 'st3.p': 'The Dahab and Ronze dining sets carry brass detail on the wood.',
         'bedrooms.h': 'Bedrooms', 'bedrooms.lead': 'Four classic rooms, and a modern one for anyone who thinks Elshaarawy only does classic.',
         'dining.h': 'Dining', 'dining.lead': 'Three dining sets, each with eight chairs, a buffet and a glass cabinet or two. Two in brass, one in pale, quiet colours.',
-        'salons.h': 'Salons', 'salons.lead': 'One gilded, in gobelin. One calm, in dark wood.',
+        'salons.h': 'Salons', 'salons.lead': 'Royal is gilded, with patterned gobelin panels, and Value sets pale upholstery on dark wood.',
         'ask.h': 'Have something else in mind?', 'ask.p': 'Send a photo of the model or your room size and the showroom will answer.', 'ask.b': 'Ask on WhatsApp',
         'wa.q': 'Hello, I saw the Elshaarawy Art site and have a question: ',
         'p.wood': 'Wood', 'p.fabric': 'Fabric', 'p.detail': 'Detail', 'p.parts': 'In this set', 'p.parts.hint': 'Untick anything you do not need.',
@@ -485,15 +502,15 @@
         };
         if (!o.back && !same) { try { const u = new URL(location.href); u.searchParams.set('p', r); u.hash = ''; history.pushState(null, '', u); } catch (e) {} }
         const done = () => { const h = app.querySelector('h1'); if (h && !same) h.focus({ preventScroll: true }); };
-        if (same || !document.startViewTransition || still.matches || document.hidden) { swap(); done(); return; }
-        const old = nameAll(o.img);
+        if (same || !document.startViewTransition || document.hidden) { swap(); done(); return; }
+        const old = still.matches ? [] : nameAll(o.img); // reduced motion keeps the crossfade, drops the travel
         let ran = false;
         const vt = document.startViewTransition(async () => {
           ran = true;
           old.forEach((im) => { im.style.viewTransitionName = ''; });
           root.style.transition = 'none';
           swap();
-          const now = nameAll(PIECES[r] ? app.querySelector('.stage [data-vt]') : null);
+          const now = still.matches ? [] : nameAll(PIECES[r] ? app.querySelector('.stage [data-vt]') : null);
           await Promise.race([Promise.all(now.map((im) => im.decode().catch(() => {}))), new Promise((ok) => setTimeout(ok, 350))]);
           vt.finished.finally(() => { now.forEach((im) => { im.style.viewTransitionName = ''; }); root.style.transition = ''; });
         });
